@@ -1,0 +1,35 @@
+---
+description: Run the eys-photo-curator local app when curating, filtering, naming, or categorizing EYS Handyman job photos. Agent operates the CLI — the user does not.
+alwaysApply: true
+---
+
+# EYS photo curation (agent-operated)
+
+When the user asks to curate, filter, review, rename, categorize, or package handyman job photos:
+
+1. **You run the app.** Do not ask the user to install packages, run CLI commands, or fill batch-config unless a judgment call is required (e.g. “keep this privacy-flagged shot?”).
+2. **App path:** `/Users/aimen/biz/EYS-Biz/eys-photo-curator`
+3. **Read first:** `eys-photo-curator/WORKFLOW.md` and `eys-photo-curator/prompts/01-batch-review-agent.md`
+4. **CLI:** `eys-photo-curator/bin/eys-curate` (set `PYTHONPATH` to the app root, or use the bin script).
+
+## Standard pipeline (you execute)
+
+```bash
+./bin/eys-curate prepare -i "<photos>" -o "<EYS-PHOTO-CURATION>"
+./bin/eys-curate batches -i "<photos>" -o "<EYS-PHOTO-CURATION>"
+# Visually classify every image (Read tool); write classifications-batch-XX.json
+# Write batch-config/projects.yaml, preferred-masters.json, before-after-pairs.yaml
+./bin/eys-curate package -i "<photos>" -o "<EYS-PHOTO-CURATION>"
+```
+
+## Hard rules
+
+- Never modify originals in the input folder.
+- Visual classification is required — do not approve from filenames/hashes alone.
+- Prefer quality over volume; use needs-review for privacy/workmanship uncertainty.
+- At the end, give the user the output path and numerical summary only — not a DIY tutorial.
+
+## Reference run
+
+July 2026 dump: `/Users/aimen/Downloads/EYS Stuff/EYS-PHOTO-CURATION/`  
+Batch-config examples: `eys-photo-curator/examples/batch-01-july-2026/`

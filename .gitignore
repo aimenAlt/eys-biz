@@ -1,0 +1,12 @@
+# Sibling projects are independent git repos. Never add them to this hub.
+eys/
+eys-brochure/
+eys-photo-curator/
+eys-social-studio/
+eys-project-starter-pack/
+seo-implementation-roadmap/
+
+.DS_Store
+.idea/
+*.swp
+*~
