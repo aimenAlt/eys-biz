@@ -91,7 +91,7 @@ Even public repos must never contain `.env`, `.dev.vars`, tokens, client origina
 - **Use:** Tauri app + optional Cloudflare Worker. Library lives in `~/EYS-Social-Studio/` (gitignored).
 - **Track:** apps, packages, cloud source, docs, sanitized fixtures.
 - **Ignore:** `target/`, `node_modules/`, `.dev.vars`, `.wrangler/`, `test-artifacts/`, `tmp-e2e-library/`, SQLite, recordings.
-- **CI:** `.github/workflows/ci.yml` in this repo (not the hub).
+- **CI:** `.github/workflows/ci.yml` in this repo (not the hub). Pushing workflow files requires a GitHub token with the `workflow` scope (`gh auth refresh -s workflow`).
 
 ### eys-project-starter-pack — website docs
 
